@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Studienplaner – Noten & Aufgaben</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; background: #f4f6f9; color: #333; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h1, h2 { color: #2c3e50; }
+        input { padding: 8px; margin-right: 5px; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 8px 15px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #2980b9; }
+        ul { list-style: none; padding: 0; }
+        li { padding: 8px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; }
+        .avg { font-size: 1.2em; font-weight: bold; color: #27ae60; }
+    </style>
+</head>
+<body>
+
+    <h1>🎓 Mein Studienplaner</h1>
+
+    <div class="card">
+        <h2>Notenübersicht</h2>
+        <p class="avg">Aktueller Notendurchschnitt: {{ average }}</p>
+        <form action="/add_grade" method="post">
+            <input type="text" name="subject" placeholder="Fach (z.B. Informatik)" required>
+            <input type="number" step="0.1" min="1.0" max="6.0" name="grade" placeholder="Note (1.0 - 6.0)" required>
+            <button type="submit">Hinzufügen</button>
+        </form>
+        <ul>
+            {% for item in grades %}
+                <li><span>{{ item.subject }}</span> <strong>{{ item.grade }}</strong></li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Aufgaben & Deadlines</h2>
+        <form action="/add_task" method="post">
+            <input type="text" name="task" placeholder="Neue Aufgabe..." required style="width: 70%;">
+            <button type="submit">Speichern</button>
+        </form>
+        <ul>
+            {% for task in tasks %}
+                <li>
+                    <span>{{ task.text }}</span>
+                    <a href="/delete_task/{{ loop.index0 }}" style="color: red; text-decoration: none;">✕ Erledigt</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</body>
+</html>
